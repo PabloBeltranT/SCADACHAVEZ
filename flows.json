@@ -52296,7 +52296,7 @@
         "z": "d44a49af0ed5916e",
         "g": "2a39126173cf9395",
         "name": "QUERY ",
-        "func": "\nconst ahora = new Date();\n\nif (ahora.getDay() === 2){\n    let hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());\n\n    const anio = hoy.getFullYear();\n    const mes = String(hoy.getMonth() +1).padStart(2, \"0\");\n    const dia = String(hoy.getDate()).padStart(2, \"0\");\n\n    const fechaHoy = `${anio}-${mes}-${dia}`;\n\n    msg.payload = [\n        {\n            \"FECHA_REGISTRO\": fechaHoy\n        }\n    ];\n\n    return msg;\n}\n",
+        "func": "\nconst ahora = new Date();\n\nif (ahora.getDay() === 1){\n    let hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());\n\n    const anio = hoy.getFullYear();\n    const mes = String(hoy.getMonth() +1).padStart(2, \"0\");\n    const dia = String(hoy.getDate()).padStart(2, \"0\");\n\n    const fechaHoy = `${anio}-${mes}-${dia}`;\n\n    msg.payload = [\n        {\n            \"FECHA_REGISTRO\": fechaHoy\n        }\n    ];\n\n    return msg;\n}\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
