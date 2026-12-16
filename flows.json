@@ -1946,7 +1946,8 @@
             "2a39126173cf9395",
             "558ece231447e942",
             "fbb10bfc7d31f635",
-            "71e169b01f68a0aa"
+            "71e169b01f68a0aa",
+            "b5c0667483316ddd"
         ],
         "x": 54,
         "y": 79,
@@ -47679,7 +47680,7 @@
         "g": "bee26f6d655b0efb",
         "name": "",
         "info": "noreplyscadachavez@gmail.com\nscapassword\nnombre d ela aplicacion: scada-chavez-node-red\ncontrasena: dtghsdxsdvddfxhg\n\n",
-        "x": 1540,
+        "x": 1560,
         "y": 1320,
         "wires": []
     },
@@ -49866,7 +49867,7 @@
         "z": "d44a49af0ed5916e",
         "g": "bee26f6d655b0efb",
         "name": "QUERY AGREGADOS DIARIO",
-        "func": "\nif (msg.payload != \"\" && msg.payload != null){\n\n    // 1. Recibir la fecha enviada por el Date Picker\n    let fechaSeleccionada = msg.payload;\n\n    // 2. Definir el inicio del día (00:00:00.000)\n    let inicioDia = new Date(fechaSeleccionada);\n    inicioDia.setHours(0, 0, 0, 0);\n\n    // 3. Definir el fin del día (23:59:59.999)\n    let finDia = new Date(fechaSeleccionada);\n    finDia.setHours(23, 59, 59, 999);\n\n    // 4. Estructurar la consulta para node-red-contrib-mongodb4\n    msg.payload = [\n        {\n            \"FECHA_REGISTRO_EN_DB\": {\n                \"$gte\": inicioDia,\n                \"$lte\": finDia\n            }\n        },\n        {\n            \"sort\": { \"FECHA_REGISTRO_EN_DB\": 1 } // Ordena del primer lote al último del día\n        }\n    ];\n    msg.topic = \"DIARIO\";\n    msg.method = \"MANUAL\";\n    return msg;\n};\n",
+        "func": "\nif (msg.payload != \"\" && msg.payload != null){\n\n    // 1. Recibir la fecha enviada por el Date Picker\n    let fechaSeleccionada = msg.payload;\n\n    // 2. Definir el inicio del día (00:00:00.000)\n    let inicioDia = new Date(fechaSeleccionada);\n    inicioDia.setHours(0, 0, 0, 0);\n\n    // 3. Definir el fin del día (23:59:59.999)\n    let finDia = new Date(fechaSeleccionada);\n    finDia.setHours(23, 59, 59, 999);\n\n    // 4. Estructurar la consulta para node-red-contrib-mongodb4\n    msg.payload = [\n        {\n            \"FECHA_REGISTRO_EN_DB\": {\n                \"$gte\": inicioDia,\n                \"$lte\": finDia\n            }\n        },\n        {\n            \"sort\": { \"FECHA_REGISTRO_EN_DB\": 1 } // Ordena del primer lote al último del día\n        }\n    ];\n    msg.topic = \"DIARIO\";\n  \n    return msg;\n};\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -49904,7 +49905,7 @@
         "z": "d44a49af0ed5916e",
         "g": "bee26f6d655b0efb",
         "name": "QUERY AGREGADOS SEMANA",
-        "func": "// Obtener la fecha exacta de hace 7 días\nlet hace_una_semana = new Date(msg.payload);\nhace_una_semana.setDate(hace_una_semana.getDate() - 7);\n\n// Estructura de consulta para mongodb4: [query, options]\nmsg.payload = [\n    {\n        \"FECHA_REGISTRO_EN_DB\": { \"$gte\": hace_una_semana }\n    },\n    {\n        \"sort\": { \"FECHA_REGISTRO_EN_DB\": -1 } // Ordena del más reciente al más antiguo\n    }\n];\n\nmsg.topic = \"SEMANA\";\nmsg.method = \"MANUAL\";\nreturn msg;",
+        "func": "// Obtener la fecha exacta de hace 7 días\nlet hace_una_semana = new Date(msg.payload);\nhace_una_semana.setDate(hace_una_semana.getDate() - 7);\n\n// Estructura de consulta para mongodb4: [query, options]\nmsg.payload = [\n    {\n        \"FECHA_REGISTRO_EN_DB\": { \"$gte\": hace_una_semana }\n    },\n    {\n        \"sort\": { \"FECHA_REGISTRO_EN_DB\": -1 } // Ordena del más reciente al más antiguo\n    }\n];\n\nmsg.topic = \"SEMANA\";\nmsg.topic = \"SEMANA\";\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -49953,7 +49954,8 @@
         "y": 740,
         "wires": [
             [
-                "1606a5c3a0fc0f44"
+                "1606a5c3a0fc0f44",
+                "b5c0667483316ddd"
             ]
         ]
     },
@@ -50068,7 +50070,7 @@
         "z": "d44a49af0ed5916e",
         "g": "bee26f6d655b0efb",
         "name": "GUARDAR VARIABLE REGISTROS CEMENTO",
-        "func": "if(msg.topic == \"DIARIO\"){\n    switch (msg.method){\n        case \"MANUAL\":\n        global.set(\"MANUAL_REGISTROS_DIARIO_CEMENTO\", msg.payload);\n        break;\n        case \"AUTOMATICO\":\n        flow.set(\"AUTOMATICO_REGISTROS_DIARIO_CEMENTO\", msg.payload);\n        flow.set(\"AUTOMATICO_REGISTROS_DIARIO_CEMENTO_PENDIENTE\", true);\n        break;\n    };\n};\n\nif (msg.payload.length > 0 && msg.topic == \"SEMANA\") {\n    global.set(\"MANUAL_REGISTROS_SEMANA_CEMENTO\", msg.payload);\n    return msg;\n};\n\nif (msg.payload.length > 0 && msg.topic == \"MENSUAL\") {\n    global.set(\"MANUAL_REGISTROS_MENSUAL_CEMENTO\", msg.payload);\n    return msg;\n};",
+        "func": "if(msg.topic === \"DIARIO\"){\n    switch (msg.method){\n        case \"MANUAL\":\n        global.set(\"MANUAL_REGISTROS_DIARIO_CEMENTO\", msg.payload);\n        break;\n        case \"AUTOMATICO\":\n        flow.set(\"AUTOMATICO_REGISTROS_DIARIO_CEMENTO\", msg.payload);\n        flow.set(\"AUTOMATICO_REGISTROS_DIARIO_CEMENTO_PENDIENTE\", true);\n        break;\n    };\n};\n\nif (msg.payload.length > 0 && msg.topic == \"SEMANA\") {\n    global.set(\"MANUAL_REGISTROS_SEMANA_CEMENTO\", msg.payload);\n    return msg;\n};\n\nif (msg.payload.length > 0 && msg.topic == \"MENSUAL\") {\n    global.set(\"MANUAL_REGISTROS_MENSUAL_CEMENTO\", msg.payload);\n    return msg;\n};",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -52509,6 +52511,24 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "b5c0667483316ddd",
+        "type": "debug",
+        "z": "d44a49af0ed5916e",
+        "g": "bee26f6d655b0efb",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2240,
+        "y": 640,
+        "wires": []
     },
     {
         "id": "ec226429b3a7fb51",
