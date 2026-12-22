@@ -1775,12 +1775,17 @@
             "e3b0a77513ce3b88",
             "0fd5d4c48f93287f",
             "dad3eade6251976f",
-            "92e7e0b698679aff"
+            "92e7e0b698679aff",
+            "1d292fc5cb23d247",
+            "cac6fbbbfe6d137f",
+            "142230c1a022aac9",
+            "330197091c3e9b9e",
+            "b480ddc0f7438d25"
         ],
         "x": 274,
         "y": 3839,
         "w": 602,
-        "h": 302
+        "h": 342
     },
     {
         "id": "60077c2175f99f27",
@@ -2369,6 +2374,45 @@
         "h": 322
     },
     {
+        "id": "d8d74db75001b1b0",
+        "type": "group",
+        "z": "b8ec6796739a69a4",
+        "style": {
+            "stroke": "#999999",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#a4a4a4"
+        },
+        "nodes": [
+            "c79885655af35b01",
+            "20fcdd5934639aa6",
+            "993361c4e76e53de",
+            "f1f8cd57f6686cf9",
+            "d7ae5e5920873135",
+            "a2bcef77056bf55b",
+            "2a7a2a40a6530311",
+            "139f654cfbb480fa",
+            "ab1e653720746eb6",
+            "498e86b755a2a822",
+            "95a443c36d04c8c5",
+            "1b01049eb02e5870",
+            "c0764beaf6d9f24f",
+            "2b221b033bf26252",
+            "db650bf8eb3de6cc",
+            "b9e9cff54571023f",
+            "0615096ff249737f",
+            "90cb97b2373be2b9",
+            "edf77f595cf872cc"
+        ],
+        "x": 264,
+        "y": 4259,
+        "w": 402,
+        "h": 342
+    },
+    {
         "id": "065650ca4f58d1c9",
         "type": "group",
         "z": "d44a49af0ed5916e",
@@ -2449,45 +2493,6 @@
         "y": 1299,
         "w": 892,
         "h": 142
-    },
-    {
-        "id": "d8d74db75001b1b0",
-        "type": "group",
-        "z": "b8ec6796739a69a4",
-        "style": {
-            "stroke": "#999999",
-            "stroke-opacity": "1",
-            "fill": "none",
-            "fill-opacity": "1",
-            "label": true,
-            "label-position": "nw",
-            "color": "#a4a4a4"
-        },
-        "nodes": [
-            "c79885655af35b01",
-            "20fcdd5934639aa6",
-            "993361c4e76e53de",
-            "f1f8cd57f6686cf9",
-            "d7ae5e5920873135",
-            "a2bcef77056bf55b",
-            "2a7a2a40a6530311",
-            "139f654cfbb480fa",
-            "ab1e653720746eb6",
-            "498e86b755a2a822",
-            "95a443c36d04c8c5",
-            "1b01049eb02e5870",
-            "c0764beaf6d9f24f",
-            "2b221b033bf26252",
-            "db650bf8eb3de6cc",
-            "b9e9cff54571023f",
-            "0615096ff249737f",
-            "90cb97b2373be2b9",
-            "edf77f595cf872cc"
-        ],
-        "x": 284,
-        "y": 4159,
-        "w": 402,
-        "h": 342
     },
     {
         "id": "0785e116879ba187",
@@ -35971,7 +35976,7 @@
         "type": "function",
         "z": "0d06e67bad6a6fdf",
         "name": "UPDATE REPORTES GLOBAL VRIABLES",
-        "func": "switch (msg.topic) {\n    // CEMENTO\n    //CONFIRMACION REGISTRO ALAMCENADO\n    case \"ns=5;i=270\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO\", msg.payload);\n        break;\n    //  REGISTRO PENDIENTE\n    case \"ns=5;i=271\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO\", msg.payload);\n        break;\n    // REGISTRO JSON\n    case \"ns=5;i=272\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO\", msg.payload);\n        break;\n    \n    //AGREGADO 1\n    case \"ns=5;i=317\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO_AGR1\", msg.payload);\n        break;\n\n    case \"ns=5;i=318\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO_AGR1\", msg.payload);\n        break;\n    \n    case \"ns=5;i=326\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON_AGR1\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_AGR1\", msg.payload);\n        break;\n\n    \n    //AGREGADO 2\n    case \"ns=5;i=320\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO_AGR2\", msg.payload);\n        break;\n\n    case \"ns=5;i=321\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO_AGR2\", msg.payload);\n        break;\n    \n    case \"ns=5;i=327\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON_AGR2\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_AGR2\", msg.payload);\n        break;\n\n    \n    //AGREGADO 3\n    case \"ns=5;i=323\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO_AGR3\", msg.payload);\n        break;\n    \n    case \"ns=5;i=324\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO_AGR3\", msg.payload);\n        break;\n    \n    case \"ns=5;i=328\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON_AGR3\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_AGR3\", msg.payload);\n        break;\n\n\n    //AGUA\n    case \"ns=5;i=329\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO_AGUA\", msg.payload);\n        break;\n\n    case \"ns=5;i=330\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO_AGUA\", msg.payload);\n        break;\n\n    case \"ns=5;i=331\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON_AGUA\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_AGUA\", msg.payload);\n        break;\n    \n\n    //ADITIVO\n    /*\n    case \"\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO_ADITIVO\", msg.payload);\n        break;\n\n    case \"\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO_ADITIVO\", msg.payload);\n        break;\n\n    case \"\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON_ADITIVO\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_ADITIVO\", msg.payload);\n        break;*/\n    \n    \n};\n\nreturn msg;",
+        "func": "switch (msg.topic) {\n    // CEMENTO\n    //CONFIRMACION REGISTRO ALAMCENADO\n    case \"ns=5;i=270\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO\", msg.payload);\n        break;\n    //  REGISTRO PENDIENTE\n    case \"ns=5;i=271\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO\", msg.payload);\n        break;\n    // REGISTRO JSON\n    case \"ns=5;i=272\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO\", msg.payload);\n        break;\n    \n    //AGREGADO 1\n    case \"ns=5;i=317\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO_AGR1\", msg.payload);\n        break;\n\n    case \"ns=5;i=318\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO_AGR1\", msg.payload);\n        break;\n    \n    case \"ns=5;i=326\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON_AGR1\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_AGR1\", msg.payload);\n        break;\n\n    \n    //AGREGADO 2\n    case \"ns=5;i=320\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO_AGR2\", msg.payload);\n        break;\n\n    case \"ns=5;i=321\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO_AGR2\", msg.payload);\n        break;\n    \n    case \"ns=5;i=327\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON_AGR2\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_AGR2\", msg.payload);\n        break;\n\n    \n    //AGREGADO 3\n    case \"ns=5;i=323\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO_AGR3\", msg.payload);\n        break;\n    \n    case \"ns=5;i=324\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO_AGR3\", msg.payload);\n        break;\n    \n    case \"ns=5;i=328\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON_AGR3\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_AGR3\", msg.payload);\n        break;\n\n\n    //AGUA\n    case \"ns=5;i=329\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO_AGUA\", msg.payload);\n        break;\n\n    case \"ns=5;i=330\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO_AGUA\", msg.payload);\n        break;\n\n    case \"ns=5;i=331\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON_AGUA\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_AGUA\", msg.payload);\n        break;\n    \n\n    //ADITIVO\n    \n    case \"ns=5;i=342\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REGISTRO_ALMACENADO_ADITIVO\", msg.payload);\n        break;\n\n    case \"ns=5;i=343\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.BIT_REGISTRO_SERIALIZADO_ADITIVO\", msg.payload);\n        break;\n\n    case \"ns=5;i=344\":\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_NO_JSON_ADITIVO\", msg.payload);\n        msg.payload = JSON.parse(msg.payload);\n        global.set(\"REPORTES_GLOBAL_VARIABLE.REPORTE_PENDIENTE_SERIALIZADO_ADITIVO\", msg.payload);\n        break;\n    \n    \n};\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -41035,7 +41040,8 @@
                 "1b01049eb02e5870",
                 "2b221b033bf26252",
                 "b9e9cff54571023f",
-                "90cb97b2373be2b9"
+                "90cb97b2373be2b9",
+                "1d292fc5cb23d247"
             ]
         ]
     },
@@ -46397,8 +46403,8 @@
         "datatype": "Boolean",
         "value": "",
         "name": "WRITE SYSTEM YEAR",
-        "x": 530,
-        "y": 4260,
+        "x": 510,
+        "y": 4360,
         "wires": [
             [
                 "55f446257aa45587"
@@ -46413,8 +46419,8 @@
         "g": "d8d74db75001b1b0",
         "name": "FECHA Y HORA",
         "info": "",
-        "x": 400,
-        "y": 4200,
+        "x": 380,
+        "y": 4300,
         "wires": []
     },
     {
@@ -46427,8 +46433,8 @@
         "datatype": "Boolean",
         "value": "",
         "name": "WRITE SYSTEM MONTH",
-        "x": 530,
-        "y": 4300,
+        "x": 510,
+        "y": 4400,
         "wires": [
             [
                 "55f446257aa45587"
@@ -46445,8 +46451,8 @@
         "datatype": "Boolean",
         "value": "",
         "name": "WRITE SYSTEM DAY",
-        "x": 520,
-        "y": 4340,
+        "x": 500,
+        "y": 4440,
         "wires": [
             [
                 "55f446257aa45587"
@@ -46463,8 +46469,8 @@
         "datatype": "Boolean",
         "value": "",
         "name": "WRITE SYSTEM HOUR",
-        "x": 530,
-        "y": 4380,
+        "x": 510,
+        "y": 4480,
         "wires": [
             [
                 "55f446257aa45587"
@@ -46481,8 +46487,8 @@
         "datatype": "Boolean",
         "value": "",
         "name": "WRITE SYSTEM MINUTE",
-        "x": 540,
-        "y": 4420,
+        "x": 520,
+        "y": 4520,
         "wires": [
             [
                 "55f446257aa45587"
@@ -46499,8 +46505,8 @@
         "datatype": "Boolean",
         "value": "",
         "name": "WRITE BIT SET DATE",
-        "x": 520,
-        "y": 4460,
+        "x": 500,
+        "y": 4560,
         "wires": [
             [
                 "55f446257aa45587"
@@ -46521,8 +46527,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 325,
-        "y": 4260,
+        "x": 305,
+        "y": 4360,
         "wires": [
             [
                 "ab1e653720746eb6"
@@ -46545,8 +46551,8 @@
         "septopics": true,
         "property": "payload",
         "topi": "topic",
-        "x": 375,
-        "y": 4260,
+        "x": 355,
+        "y": 4360,
         "wires": [
             [
                 "c79885655af35b01"
@@ -46568,8 +46574,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 325,
-        "y": 4300,
+        "x": 305,
+        "y": 4400,
         "wires": [
             [
                 "95a443c36d04c8c5"
@@ -46592,8 +46598,8 @@
         "septopics": true,
         "property": "payload",
         "topi": "topic",
-        "x": 375,
-        "y": 4300,
+        "x": 355,
+        "y": 4400,
         "wires": [
             [
                 "993361c4e76e53de"
@@ -46615,8 +46621,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 325,
-        "y": 4340,
+        "x": 305,
+        "y": 4440,
         "wires": [
             [
                 "c0764beaf6d9f24f"
@@ -46639,8 +46645,8 @@
         "septopics": true,
         "property": "payload",
         "topi": "topic",
-        "x": 375,
-        "y": 4340,
+        "x": 355,
+        "y": 4440,
         "wires": [
             [
                 "f1f8cd57f6686cf9"
@@ -46662,8 +46668,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 325,
-        "y": 4380,
+        "x": 305,
+        "y": 4480,
         "wires": [
             [
                 "db650bf8eb3de6cc"
@@ -46686,8 +46692,8 @@
         "septopics": true,
         "property": "payload",
         "topi": "topic",
-        "x": 375,
-        "y": 4380,
+        "x": 355,
+        "y": 4480,
         "wires": [
             [
                 "d7ae5e5920873135"
@@ -46709,8 +46715,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 325,
-        "y": 4420,
+        "x": 305,
+        "y": 4520,
         "wires": [
             [
                 "0615096ff249737f"
@@ -46733,8 +46739,8 @@
         "septopics": true,
         "property": "payload",
         "topi": "topic",
-        "x": 375,
-        "y": 4420,
+        "x": 355,
+        "y": 4520,
         "wires": [
             [
                 "a2bcef77056bf55b"
@@ -46756,8 +46762,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 325,
-        "y": 4460,
+        "x": 305,
+        "y": 4560,
         "wires": [
             [
                 "edf77f595cf872cc"
@@ -46780,13 +46786,120 @@
         "septopics": true,
         "property": "payload",
         "topi": "topic",
-        "x": 375,
-        "y": 4460,
+        "x": 355,
+        "y": 4560,
         "wires": [
             [
                 "2a7a2a40a6530311"
             ]
         ],
+        "l": false
+    },
+    {
+        "id": "1d292fc5cb23d247",
+        "type": "function",
+        "z": "b8ec6796739a69a4",
+        "g": "7ff097d6bfdd6e0c",
+        "name": "function 273",
+        "func": "msg.payload = global.get(\"REPORTES_GLOBAL_VARIABLE.BIT_CONFIRMACION_REGISTRO_ADITIVO_GUARDADO\");\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 315,
+        "y": 4140,
+        "wires": [
+            [
+                "330197091c3e9b9e"
+            ]
+        ],
+        "icon": "node-red/link-return.svg",
+        "l": false
+    },
+    {
+        "id": "cac6fbbbfe6d137f",
+        "type": "OpcUa-Item",
+        "z": "b8ec6796739a69a4",
+        "g": "7ff097d6bfdd6e0c",
+        "item": "ns=5;i=342",
+        "datatype": "Boolean",
+        "value": "",
+        "name": "REGISTRO ADITIVO ALMACENADO",
+        "x": 630,
+        "y": 4140,
+        "wires": [
+            [
+                "142230c1a022aac9"
+            ]
+        ]
+    },
+    {
+        "id": "142230c1a022aac9",
+        "type": "function",
+        "z": "b8ec6796739a69a4",
+        "g": "7ff097d6bfdd6e0c",
+        "name": "function 274",
+        "func": "if (global.get(\"OPC_SERVER_CONNECTED\") == true){\n    return msg;\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 835,
+        "y": 4140,
+        "wires": [
+            [
+                "55f446257aa45587"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "330197091c3e9b9e",
+        "type": "rbe",
+        "z": "b8ec6796739a69a4",
+        "g": "7ff097d6bfdd6e0c",
+        "name": "",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 365,
+        "y": 4140,
+        "wires": [
+            [
+                "b480ddc0f7438d25"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "b480ddc0f7438d25",
+        "type": "function",
+        "z": "b8ec6796739a69a4",
+        "g": "7ff097d6bfdd6e0c",
+        "name": "function 275",
+        "func": "if(msg.payload == true){\n    msg.payload = true;\n    return msg;\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 435,
+        "y": 4140,
+        "wires": [
+            [
+                "cac6fbbbfe6d137f"
+            ]
+        ],
+        "icon": "node-red/link-return.svg",
         "l": false
     },
     {
